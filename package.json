@@ -1,0 +1,31 @@
+{
+  "name": "tunely",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "db:migrate": "wrangler d1 execute tunely-db --local --file=migrations/0001_schema.sql",
+    "db:seed": "wrangler d1 execute tunely-db --local --file=migrations/0002_seed.sql",
+    "db:reset": "npm run db:migrate && npm run db:seed",
+    "pages:dev": "wrangler pages dev dist --d1=DB=tunely-db --local",
+    "deploy": "npm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "@types/node": "^25.3.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "~5.6.0",
+    "vite": "^6.0.0",
+    "wrangler": "^3.100.0"
+  }
+}

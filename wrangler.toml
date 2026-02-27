@@ -1,0 +1,12 @@
+name = "tunely"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tunely-db"
+database_id = "3045fd79-d51d-4de6-9a57-19324a984963"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "tunely-media"
